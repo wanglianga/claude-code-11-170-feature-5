@@ -1,0 +1,62 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "legacyPerView": {
+    "正面|入库(冷开)": {
+      "pathElements": 900,
+      "canvasElements": 901,
+      "pathDescriptorChars": 7890,
+      "markers": []
+    },
+    "正面|交还": {
+      "pathElements": 900,
+      "canvasElements": 902,
+      "pathDescriptorChars": 7890,
+      "markers": [
+        "R31"
+      ]
+    },
+    "背面|交还": {
+      "pathElements": 900,
+      "canvasElements": 902,
+      "pathDescriptorChars": 7890,
+      "markers": [
+        "R77"
+      ]
+    },
+    "背面|入库": {
+      "pathElements": 900,
+      "canvasElements": 901,
+      "pathDescriptorChars": 7890,
+      "markers": []
+    }
+  },
+  "narrowScreenR31": {
+    "hit": "svg",
+    "outputAfterClick": "该位置未记录"
+  },
+  "amend": {
+    "before": {
+      "pathElements": 900,
+      "canvasElements": 902,
+      "pathDescriptorChars": 7890,
+      "markers": [
+        "R31"
+      ]
+    },
+    "mutation": {
+      "attrChanges": 1
+    },
+    "after": {
+      "pathElements": 900,
+      "canvasElements": 902,
+      "pathDescriptorChars": 7882,
+      "markers": [
+        "R31"
+      ]
+    }
+  },
+  "conclusion": "旧版每视图 900 个 path 元素（绘图区 900+ 实际元素，远超 100 预算）；窄屏容器查询把 R31 按钮 translateX(56px)，53×28 处点击落到 svg，证据打不开（提示未记录）；更正仅改 1 个 path 的 d，但 900 个 path 元素始终保留。"
+}

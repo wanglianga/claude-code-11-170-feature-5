@@ -15,9 +15,11 @@ function drawDesk(app, core) {
   const ID = 'LF-014';
   app.innerHTML = '<h1>柜台交接</h1><output></output>'
     + '<button id=verify>核实际原站</button><button id=go>移交到 West</button>'
-    + '<button id=recv>确认接收</button><button id=hist>打开保管历史</button><article></article>';
+    + '<button id=recv>确认接收</button><button id=hist>打开保管历史</button>'
+    + '<button id=obs>打开观察对照</button><article></article><div id=obs-host></div>';
   const out = app.querySelector('output');
   const pane = app.querySelector('article');
+  const obsHost = app.querySelector('#obs-host');
   const refresh = () => core.output(out, ID + ' · ' + core.custody(ID).actualStation);
   refresh();
 
@@ -63,5 +65,13 @@ function drawDesk(app, core) {
       pane.append(line);
     }
     window.lastActionMs = performance.now() - start;
+  };
+
+  // 观察对照页为按需资产：点击才加载 observation.js，不进入普通柜台/公众会话的初始模块图。
+  app.querySelector('#obs').onclick = async () => {
+    if (obsHost.dataset.mounted) return;
+    const { mountObservation } = await import('/observation.js');
+    mountObservation(obsHost);
+    obsHost.dataset.mounted = '1';
   };
 }

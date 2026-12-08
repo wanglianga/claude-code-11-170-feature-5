@@ -9,7 +9,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
 const SRC = path.join(ROOT, 'src');
 const OUT = path.join(ROOT, 'dist');
 
-const ENTRY_FILES = ['index.html', 'clerk.html', 'public.js', 'clerk.js', 'staff-core.js'];
+const ENTRY_FILES = ['index.html', 'clerk.html', 'public.js', 'clerk.js', 'staff-core.js', 'observation.js'];
 const ASSET_FILES = ['handover.js', 'inventory.js', 'staff-reference.txt', 'lab.json'];
 
 // 题目附件清单中的冻结资产哈希（同一套资产，构建时必须字节一致）。
